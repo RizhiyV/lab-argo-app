@@ -9,4 +9,7 @@ import (
 func ScheduleRouter(app fiber.Router, service schedule.Service) {
 	app.Get("/", handlers.GetSchedule(service))
 	app.Get("/lessons/:day", handlers.GetDay(service))
+	app.Get("/health", func(c *fiber.Ctx) error {
+    	return c.JSON(fiber.Map{"status": "ok"})
+	})
 }
